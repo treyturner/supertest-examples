@@ -1,22 +1,38 @@
-# supertest-examples
-In this space, I experiment with Supertest against some public APIs.
+# Supertest examples
 
-## Requirements
-- [Node.js](https://nodejs.org)
+A small reference for testing HTTP APIs with [Supertest](https://github.com/ladjs/supertest), Node's test runner, and strict assertions.
 
-## Getting Started
-To run tests:
-```
-npm install
+## Run the local examples
+
+Use the Node.js 26 LTS release pinned in [.nvmrc](.nvmrc). With nvm, run `nvm install` from the repository root.
+
+```sh
+npm ci
 npm test
 ```
 
-## TODOs
-- Finish testing [restful-booker]
-- Setup some useful reporting
-- Discover other interesting APIs to test from [this list](https://github.com/public-apis/public-apis)
+The [local notes tests](specs/local/notes.spec.js) pass a small HTTP request handler to Supertest. Each test gets fresh in-memory state and Supertest manages the ephemeral port. The examples cover bearer authentication, JSON responses, following a `Location` header, payload validation, and `404` responses. GitHub Actions runs this suite without contacting public APIs.
 
-## Suggestions & Requests
-Have a suggestion for a public API to test, or want to request a test for a specific feature or scenario? Feel free to [raise an issue](https://github.com/treyturner/supertest-examples/issues/new) on GitHub.
+The `spec` reporter shows named tests, timing, and assertion failures. To write the local results as JUnit XML for a CI viewer, run:
 
-[restful-booker]: http://restful-booker.herokuapp.com/apidoc/
+```sh
+node --test --test-reporter=junit "specs/local/*.spec.js" > junit.xml
+```
+
+## Run the live API examples
+
+```sh
+npm run test:live
+```
+
+- [RESTful Booker](https://restful-booker.herokuapp.com/apidoc/) demonstrates login, JSON and XML responses, name and date filters, and creating, reading, replacing, patching, and deleting bookings. Mutating tests use the published demo credentials and uniquely named records they create themselves. A teardown checks that the record still belongs to the test before deleting it. Set `BOOKER_BASE_URL` to try an isolated RESTful Booker instance with the same demo contract.
+- The [World Bank Country API](https://datahelpdesk.worldbank.org/knowledgebase/articles/898590-country-api-queries) demonstrates a read-only lookup by country code, query parameters, and assertions on the JSON response envelope.
+
+Live commands require internet access for the public endpoints. RESTful Booker shares and periodically resets its data. Outages, timeouts, and resets can cause the live run to fail. Individual providers can be run separately:
+
+```sh
+node --test --test-reporter=spec specs/live/restful-booker.spec.js
+node --test --test-reporter=spec specs/live/world-bank.spec.js
+```
+
+Have an example to suggest or a behavior you'd like covered? [Open an issue](https://github.com/treyturner/supertest-examples/issues/new).

@@ -1,10 +1,10 @@
 {
   "name": "supertest-examples",
   "version": "1.0.0",
-  "description": "I experiment with Supertest against public APIs.",
-  "main": "index.js",
+  "description": "Practical Supertest examples for local HTTP fixtures and public APIs.",
   "scripts": {
-    "test": "node_modules/.bin/mocha specs/**/*.spec.js"
+    "test": "node --test --test-reporter=spec \"specs/local/*.spec.js\"",
+    "test:live": "node --test --test-reporter=spec \"specs/live/*.spec.js\""
   },
   "repository": {
     "type": "git",
@@ -24,10 +24,11 @@
   },
   "homepage": "https://github.com/treyturner/supertest-examples#readme",
   "devDependencies": {
-    "chai": "^4.2.0",
-    "mocha": "^6.1.4",
-    "superagent-defaults": "^0.1.14",
-    "supertest": "^4.0.2",
-    "xml2js": "^0.4.19"
+    "supertest": "7.3.2",
+    "xml2js": "0.6.2"
+  },
+  "private": true,
+  "engines": {
+    "node": "26.x"
   }
 }
