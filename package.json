@@ -4,6 +4,7 @@
   "description": "Practical Supertest examples for local HTTP fixtures and public APIs.",
   "scripts": {
     "test": "node --test --test-reporter=spec \"specs/local/*.spec.js\"",
+    "test:ci": "node --test --test-reporter=./scripts/test-summary.cjs --test-reporter-destination=test-summary.md --test-reporter=junit --test-reporter-destination=junit.xml \"specs/local/*.spec.js\"",
     "test:live": "node --test --test-reporter=spec \"specs/live/*.spec.js\""
   },
   "repository": {

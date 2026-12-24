@@ -13,11 +13,9 @@ npm test
 
 The [local notes tests](specs/local/notes.spec.js) pass a small HTTP request handler to Supertest. Each test gets fresh in-memory state and Supertest manages the ephemeral port. The examples cover bearer authentication, JSON responses, following a `Location` header, payload validation, and `404` responses. GitHub Actions runs this suite without contacting public APIs.
 
-The `spec` reporter shows named tests, timing, and assertion failures. To write the local results as JUnit XML for a CI viewer, run:
+The `spec` reporter shows named tests, timing, and assertion failures. The [GitHub Actions run summary](https://github.com/treyturner/supertest-examples/actions/workflows/ci.yml) also shows each test's result and timing, pass/fail/skip counts, and failure details. Download the `local-test-results` artifact from the run for JUnit XML.
 
-```sh
-node --test --test-reporter=junit "specs/local/*.spec.js" > junit.xml
-```
+Run `npm run test:ci` locally to reproduce CI's test command. It writes `test-summary.md` and `junit.xml` from the same test run.
 
 ## Run the live API examples
 

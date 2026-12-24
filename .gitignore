@@ -60,5 +60,6 @@ typings/
 # next.js build output
 .next
 
-# JUnit report
+# Test reports
 junit.xml
+test-summary.md
