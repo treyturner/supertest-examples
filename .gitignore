@@ -59,3 +59,7 @@ typings/
 
 # next.js build output
 .next
+
+# Test reports
+junit.xml
+test-summary.md
